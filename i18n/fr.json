@@ -1,0 +1,70 @@
+{
+  "lang": "fr",
+  "label": "FR",
+  "nativeName": "Français",
+  "ogLocale": "fr_FR",
+  "airbnbBaseUrl": "https://www.airbnb.fr/rooms",
+  "common": {
+    "ogSiteName": "Aguas Verdes — My Fuerta Ltd.",
+    "ogImageAlt": "Côte ouest de Fuerteventura près d’Aguas Verdes",
+    "langNavAriaLabel": "Choisir la langue",
+    "disclaimer": "Ce site web est la propriété d’une société privée de gestion locative saisonnière et n’a aucune affiliation officielle, juridique ou représentative avec la copropriété Comunidad de Propietarios de la Urbanización Aguas Verdes.",
+    "company": "Exploité par My Fuerta Ltd. | Fuerteventura, Îles Canaries."
+  },
+  "splash": {
+    "title": "Aguas Verdes, Fuerteventura — Locations de Vacances | My Fuerta Ltd.",
+    "description": "Locations de vacances à Aguas Verdes, Fuerteventura, gérées par My Fuerta Ltd. Découvrez où séjourner, manger à El Pirata Verde et visiter les piscines naturelles.",
+    "ogTitle": "Aguas Verdes, Fuerteventura — Locations de Vacances",
+    "ogDescription": "Portail officiel des locations de vacances gérées par My Fuerta Ltd. à Aguas Verdes, Fuerteventura.",
+    "heroHeading": "Aguas Verdes",
+    "heroSubtitle": "Locations de vacances à Fuerteventura",
+    "exploreTrigger": "Explorer",
+    "exploreAriaLabel": "Explorer Aguas Verdes",
+    "links": {
+      "stays": {
+        "title": "Séjourner",
+        "desc": "Appartements de vacances à Aguas Verdes"
+      },
+      "eat": {
+        "title": "Se restaurer",
+        "desc": "Restaurant El Pirata Verde"
+      },
+      "pools": {
+        "title": "Piscines naturelles",
+        "desc": "Piscines naturelles d’Aguas Verdes"
+      },
+      "complex": {
+        "title": "Résidence",
+        "desc": "Informations générales sur le lotissement"
+      }
+    }
+  },
+  "stays": {
+    "slug": "hebergements",
+    "title": "Hébergements & Locations à Aguas Verdes, Fuerteventura — My Fuerta Ltd.",
+    "description": "Réservez des appartements de vacances à Aguas Verdes (Betancuria, Fuerteventura) gérés par My Fuerta Ltd. : My Asia et My Fuerta, face à l’Atlantique et aux piscines naturelles.",
+    "ogTitle": "Hébergements & Locations à Aguas Verdes, Fuerteventura",
+    "ogDescription": "Appartements de vacances à Aguas Verdes, Fuerteventura, gérés par My Fuerta Ltd.",
+    "breadcrumbHome": "Accueil",
+    "breadcrumbStays": "Hébergements",
+    "itemListName": "Hébergements à Aguas Verdes",
+    "backLink": "Retour à Aguas Verdes",
+    "heading": "Hébergements à Aguas Verdes",
+    "subtitle": "Appartements de vacances sur la côte ouest sauvage de Fuerteventura.",
+    "gridAriaLabel": "Hébergements disponibles",
+    "ctaLabel": "Voir les disponibilités sur Airbnb",
+    "ratingAriaPattern": "Note de {rating} sur 5 basée sur {count} avis",
+    "listings": {
+      "my-asia": {
+        "specs": "3 voyageurs · 2 chambres · 3 lits · 1 salle de bain",
+        "imgAlt": "Salon-salle à manger de l’appartement My Asia avec accès au balcon et vue sur l’océan Atlantique",
+        "description": "Appartement lumineux et moderne dans la paisible résidence Aguas Verdes, avec balcon ensoleillé, Wi-Fi rapide, cuisine équipée et accès à la piscine."
+      },
+      "my-fuerta": {
+        "specs": "4 voyageurs · 2 chambres · 4 lits · 1 salle de bain",
+        "imgAlt": "Salon lumineux ouvrant sur la terrasse de l’appartement My Fuerta à Aguas Verdes",
+        "description": "Havre de paix sur la côte ouest préservée de Fuerteventura, au cœur d’un parc naturel protégé, offrant une vue panoramique sur l’Atlantique et les couchers de soleil."
+      }
+    }
+  }
+}

@@ -1,2 +1,24 @@
 # cfp-aguasverdes-es
-Public web assets and legal disclaimers for My Fuerta Ltd's property in Aguas Verdes, Fuerteventura.
+
+Public multilingual web assets and legal disclaimers for My Fuerta Ltd's holiday rentals in Aguas Verdes, Fuerteventura (`https://aguasverdes.es/`).
+
+## Supported Languages & Routes
+
+| Language | Splash URL | Localized Stays URL |
+| --- | --- | --- |
+| Español (`es`, default) | `/` | `/alojamientos/` |
+| English (`en`, `x-default`) | `/en/` | `/en/stays/` |
+| Deutsch (`de`) | `/de/` | `/de/unterkuenfte/` |
+| Français (`fr`) | `/fr/` | `/fr/hebergements/` |
+| Italiano (`it`) | `/it/` | `/it/alloggi/` |
+| Polski (`pl`) | `/pl/` | `/pl/noclegi/` |
+
+## Updating Content or Translations
+
+Shared site configuration and property metadata live in `src/site.json`, HTML templates live in `src/*.template.html`, and per-language copy lives in `i18n/<lang>.json`.
+
+After editing templates, property metadata, or translations, regenerate all static HTML pages and `sitemap.xml` (zero npm dependencies, requires Node.js 18+):
+
+```bash
+node build.mjs
+```

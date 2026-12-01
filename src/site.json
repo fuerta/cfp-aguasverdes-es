@@ -1,0 +1,48 @@
+{
+  "baseUrl": "https://aguasverdes.es",
+  "gtmId": "GTM-MJJ29KH5",
+  "defaultLang": "es",
+  "xDefaultLang": "en",
+  "languages": ["es", "en", "de", "fr", "it", "pl"],
+  "externalLinks": {
+    "restaurant": "https://elpirataverde.net/",
+    "pools": "https://piscinas.aguasverdes.es/",
+    "complex": "https://urbanizacion.aguasverdes.es/"
+  },
+  "properties": [
+    {
+      "id": "my-asia",
+      "name": "My Asia",
+      "airbnbRoomId": "1555201672360193877",
+      "image": "alojamientos/img/my-asia.jpg",
+      "imageWidth": 1024,
+      "imageHeight": 771,
+      "guests": 3,
+      "bedrooms": 2,
+      "beds": 3,
+      "baths": 1,
+      "latitude": 28.4836,
+      "longitude": -14.0879,
+      "ratingValue": 5,
+      "ratingMinDecimals": 1,
+      "ratingCount": 4
+    },
+    {
+      "id": "my-fuerta",
+      "name": "My Fuerta",
+      "airbnbRoomId": "1098626254098210162",
+      "image": "alojamientos/img/my-fuerta.jpg",
+      "imageWidth": 1200,
+      "imageHeight": 900,
+      "guests": 4,
+      "bedrooms": 2,
+      "beds": 4,
+      "baths": 1,
+      "latitude": 28.4832,
+      "longitude": -14.0875,
+      "ratingValue": 4.89,
+      "ratingMinDecimals": 2,
+      "ratingCount": 35
+    }
+  ]
+}
