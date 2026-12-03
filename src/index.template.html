@@ -10,6 +10,15 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
     </script>
+    <!-- Baselayer (baselayer.js) -->
+    <script type="module">
+      import { init } from "https://js.baselayer.com/v1/baselayer.js";
+      init({
+        applicationId: "{{baselayerApplicationId}}",
+        browserKey: "{{baselayerBrowserKey}}",
+        apiOrigin: "{{baselayerApiOrigin}}",
+      });
+    </script>
     <title>{{title}}</title>
     <meta name="description" content="{{description}}">
     <link rel="canonical" href="{{canonicalUrl}}">

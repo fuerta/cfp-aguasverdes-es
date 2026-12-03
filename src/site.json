@@ -1,6 +1,12 @@
 {
   "baseUrl": "https://aguasverdes.es",
   "gtmId": "GTM-MJJ29KH5",
+  "baselayer": {
+    "applicationId": "e1235333-eb8a-4484-9eac-3b09fb95cb12",
+    "browserKey": "blpk_6590itDsey7d0OBKTczKUFuSN6Wawce0ndSdO15tOUE",
+    "apiOrigin": "https://api.baselayer.com",
+    "audience": "aguasverdes.es"
+  },
   "defaultLang": "es",
   "xDefaultLang": "en",
   "languages": ["es", "en", "de", "fr", "it", "pl"],

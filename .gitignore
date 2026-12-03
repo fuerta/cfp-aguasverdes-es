@@ -1,0 +1,5 @@
+# Never commit or deploy environment files containing API keys
+.env
+.env.*
+*.env
+.DS_Store

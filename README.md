@@ -22,3 +22,14 @@ After editing templates, property metadata, or translations, regenerate all stat
 ```bash
 node build.mjs
 ```
+
+## Baselayer (Know Your Agent)
+
+Client-side `baselayer.js` settings (`applicationId`, `browserKey`, `apiOrigin`, and `audience`) live in `src/site.json` and are rendered into every localized HTML page via `node build.mjs`.
+
+To register the `aguasverdes.es` audience/origin and sync the Acceptance Policy (step-up verification on the 6 localized splash pages, allow on stays subpages), set `BASELAYER_API_KEY` in your shell or a gitignored `.env` file and run:
+
+```bash
+export BASELAYER_API_KEY="<your-baselayer-api-key>"
+node setup-baselayer.mjs
+```
