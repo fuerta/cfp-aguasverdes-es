@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +11,25 @@ const I18N_DIR = path.join(ROOT_DIR, 'i18n');
 const site = JSON.parse(fs.readFileSync(path.join(SRC_DIR, 'site.json'), 'utf8'));
 const indexTemplate = fs.readFileSync(path.join(SRC_DIR, 'index.template.html'), 'utf8');
 const staysTemplate = fs.readFileSync(path.join(SRC_DIR, 'stays.template.html'), 'utf8');
+
+function fileContentHash(relPath) {
+  const buf = fs.readFileSync(path.join(ROOT_DIR, relPath));
+  return crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8);
+}
+
+function assertMiafAvif(relPath) {
+  const header = fs.readFileSync(path.join(ROOT_DIR, relPath)).subarray(0, 64);
+  if (!header.includes(Buffer.from('miaf'))) {
+    throw new Error(
+      `Invalid AVIF container in "${relPath}": missing "miaf" brand (ensure even pixel width & height when encoding AVIF).`
+    );
+  }
+}
+
+assertMiafAvif('hero-bg.avif');
+assertMiafAvif('hero-bg-960.avif');
+const cssHash = fileContentHash('styles.css');
+const iconHash = fileContentHash('apple-touch-icon.png');
 
 function escapeHtml(value) {
   return String(value)
@@ -203,6 +223,8 @@ for (const lang of site.languages) {
       canonicalUrl: splashCanonical,
       hreflangLinks: splashHreflang,
       rootPrefix: relDirHref(loc.splashPath, '/'),
+      cssHash,
+      iconHash,
       ogLocale: loc.ogLocale,
       ogAlternateLocales: buildOgAlternateLocales(lang),
       ogSiteName: loc.common.ogSiteName,
@@ -260,10 +282,16 @@ for (const lang of site.languages) {
       .replace('{rating}', formattedRating)
       .replace('{count}', String(prop.ratingCount));
 
-    const imgRelSrc = relFileHref(loc.staysPath, `/${prop.image}`);
+    const imgHash = fileContentHash(prop.image);
+    const imgRelSrc = `${relFileHref(loc.staysPath, `/${prop.image}`)}?v=${imgHash}`;
     const avifPath = prop.image.replace(/\.(jpe?g|png)$/i, '.avif');
     const hasAvif = avifPath !== prop.image && fs.existsSync(path.join(ROOT_DIR, avifPath));
-    const avifRelSrc = hasAvif ? relFileHref(loc.staysPath, `/${avifPath}`) : null;
+    if (hasAvif) {
+      assertMiafAvif(avifPath);
+    }
+    const avifRelSrc = hasAvif
+      ? `${relFileHref(loc.staysPath, `/${avifPath}`)}?v=${fileContentHash(avifPath)}`
+      : null;
     const fetchPriorityAttr = index === 0 ? ' fetchpriority="high"' : '';
 
     schemaItems.push({
@@ -380,6 +408,8 @@ for (const lang of site.languages) {
       canonicalUrl: staysCanonical,
       hreflangLinks: staysHreflang,
       rootPrefix: relDirHref(loc.staysPath, '/'),
+      cssHash,
+      iconHash,
       ogLocale: loc.ogLocale,
       ogAlternateLocales: buildOgAlternateLocales(lang),
       ogSiteName: loc.common.ogSiteName,

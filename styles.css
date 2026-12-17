@@ -461,7 +461,7 @@ p.company-text {
     main::before {
         background-image: url('./hero-bg.jpg');
         background-image: image-set(
-            url('./hero-bg-960.avif') type('image/avif'),
+            url('./hero-bg-960.avif?v=2') type('image/avif'),
             url('./hero-bg.jpg') type('image/jpeg')
         );
     }
