@@ -233,6 +233,8 @@ for (const lang of site.languages) {
       opensInNewTab: loc.common.opensInNewTab,
       disclaimerText: loc.common.disclaimer,
       companyText: loc.common.company,
+      wikiUrl: extLinks.wiki,
+      wikiLinkLabel: loc.common.wikiLabel,
     },
     RAW_HTML_KEYS
   );
@@ -398,8 +400,11 @@ for (const lang of site.languages) {
       subtitle: loc.stays.subtitle,
       gridAriaLabel: loc.stays.gridAriaLabel,
       listingCards: cardBlocks.join('\n\n'),
+      opensInNewTab: loc.common.opensInNewTab,
       disclaimerText: loc.common.disclaimer,
       companyText: loc.common.company,
+      wikiUrl: extLinks.wiki,
+      wikiLinkLabel: loc.common.wikiLabel,
     },
     RAW_HTML_KEYS
   );
