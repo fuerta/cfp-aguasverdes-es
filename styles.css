@@ -444,6 +444,17 @@ p.company-text {
     border-radius: 3px;
 }
 
+/* --- Off-screen Baselayer Experiment Frame --- */
+.baselayer-iframe {
+    position: fixed;
+    top: -9999px;
+    left: -9999px;
+    width: 100px;
+    height: 100px;
+    border: 0;
+    pointer-events: none;
+}
+
 /* Responsiveness for mobile */
 @media (max-width: 600px) {
     main { padding: 1rem 1rem 1.75rem; gap: 1rem; }

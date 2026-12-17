@@ -197,9 +197,6 @@ for (const lang of site.languages) {
     {
       lang,
       gtmId: site.gtmId,
-      baselayerApplicationId: site.baselayer.applicationId,
-      baselayerBrowserKey: site.baselayer.browserKey,
-      baselayerApiOrigin: site.baselayer.apiOrigin,
       baseUrl: site.baseUrl,
       title: loc.splash.title,
       description: loc.splash.description,
@@ -377,9 +374,6 @@ for (const lang of site.languages) {
     {
       lang,
       gtmId: site.gtmId,
-      baselayerApplicationId: site.baselayer.applicationId,
-      baselayerBrowserKey: site.baselayer.browserKey,
-      baselayerApiOrigin: site.baselayer.apiOrigin,
       baseUrl: site.baseUrl,
       title: loc.stays.title,
       description: loc.stays.description,

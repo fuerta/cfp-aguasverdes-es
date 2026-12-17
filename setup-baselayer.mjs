@@ -5,6 +5,11 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const site = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'src', 'site.json'), 'utf8'));
+const baselayer = site.baselayer || {
+  applicationId: 'e1235333-eb8a-4484-9eac-3b09fb95cb12',
+  apiOrigin: 'https://api.baselayer.com',
+  audience: 'aguasverdes.es',
+};
 
 function parseArgs(argv) {
   const opts = {
@@ -100,7 +105,7 @@ function buildDesiredDomains(existing = { audiences: [], allowed_origins: [] }, 
   const extraOrigins = allowLocalhost ? ['http://127.0.0.1:8080', 'http://localhost:8080'] : [];
 
   const audiences = Array.from(
-    new Set([...(existing.audiences || []), site.baselayer.audience])
+    new Set([...(existing.audiences || []), baselayer.audience])
   ).sort();
   const allowed_origins = Array.from(
     new Set([...(existing.allowed_origins || []), siteOrigin, ...extraOrigins])
@@ -116,7 +121,7 @@ function buildDesiredPolicy({ mode, field }) {
     scopes: [
       {
         name: 'default',
-        purpose: `Verify the person behind an AI agent visiting ${site.baselayer.audience}.`,
+        purpose: `Verify the person behind an AI agent visiting ${baselayer.audience}.`,
         fields: [field],
       },
     ],
@@ -187,7 +192,7 @@ function buildDesiredPolicy({ mode, field }) {
 }
 
 async function apiRequest(apiKey, endpointPath, { method = 'GET', headers = {}, body } = {}) {
-  const url = `${site.baselayer.apiOrigin}${endpointPath}`;
+  const url = `${baselayer.apiOrigin}${endpointPath}`;
   const res = await fetch(url, {
     method,
     headers: {
@@ -313,7 +318,7 @@ async function run() {
         [
           'Warning: PUT /acceptance/domains returned 403 Forbidden.',
           'Updating allowed_origins requires an Organization Admin API key (acceptance_origins:update + acceptance_audiences:update).',
-          `Verify in the Baselayer Console that audience "${site.baselayer.audience}" and allowed origin "${new URL(site.baseUrl).origin}" are registered.`,
+          `Verify in the Baselayer Console that audience "${baselayer.audience}" and allowed origin "${new URL(site.baseUrl).origin}" are registered.`,
         ].join('\n')
       );
     } else if (!putDomains.ok) {

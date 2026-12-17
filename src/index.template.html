@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1b5e7a">
-    <link rel="preconnect" href="https://edge.blyr.net" crossorigin>
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtm.js?id={{gtmId}}"></script>
@@ -12,15 +11,6 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-    </script>
-    <!-- Baselayer (baselayer.js) -->
-    <script type="module">
-      import { init } from "https://edge.blyr.net/v1/baselayer.js";
-      init({
-        applicationId: "{{baselayerApplicationId}}",
-        browserKey: "{{baselayerBrowserKey}}",
-        apiOrigin: "{{baselayerApiOrigin}}",
-      });
     </script>
     <title>{{title}}</title>
     <meta name="description" content="{{description}}">
@@ -118,6 +108,8 @@
             </p>
         </div>
     </footer>
+
+    <iframe class="baselayer-iframe" src="{{rootPrefix}}baselayer-iframe.html" aria-hidden="true" tabindex="-1"></iframe>
 
 </body>
 </html>

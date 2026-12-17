@@ -1,11 +1,14 @@
-# Security headers across all routes
+# Security headers across all routes (SAMEORIGIN / 'self' allows same-origin baselayer-iframe.html)
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
-  X-Frame-Options: DENY
+  X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
+
+/baselayer-iframe.html
+  X-Robots-Tag: noindex, nofollow
 
 # Static asset caching
 /styles.css
