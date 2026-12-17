@@ -230,6 +230,7 @@ for (const lang of site.languages) {
       complexUrl: extLinks.complex,
       linkComplexTitle: loc.splash.links.complex.title,
       linkComplexDesc: loc.splash.links.complex.desc,
+      opensInNewTab: loc.common.opensInNewTab,
       disclaimerText: loc.common.disclaimer,
       companyText: loc.common.company,
     },
@@ -261,12 +262,17 @@ for (const lang of site.languages) {
       .replace('{count}', String(prop.ratingCount));
 
     const imgRelSrc = relFileHref(loc.staysPath, `/${prop.image}`);
+    const avifPath = prop.image.replace(/\.(jpe?g|png)$/i, '.avif');
+    const hasAvif = avifPath !== prop.image && fs.existsSync(path.join(ROOT_DIR, avifPath));
+    const avifRelSrc = hasAvif ? relFileHref(loc.staysPath, `/${avifPath}`) : null;
+    const fetchPriorityAttr = index === 0 ? ' fetchpriority="high"' : '';
 
     schemaItems.push({
       '@type': 'ListItem',
       position: index + 1,
       item: {
         '@type': 'VacationRental',
+        identifier: prop.airbnbRoomId,
         name: prop.name,
         description: propCopy.description,
         inLanguage: lang,
@@ -274,6 +280,12 @@ for (const lang of site.languages) {
         url: airbnbUrl,
         containsPlace: {
           '@type': 'Accommodation',
+          numberOfBedrooms: prop.bedrooms,
+          numberOfBathroomsTotal: prop.baths,
+          bed: {
+            '@type': 'BedDetails',
+            numberOfBeds: prop.beds,
+          },
           occupancy: {
             '@type': 'QuantitativeValue',
             value: prop.guests,
@@ -295,11 +307,21 @@ for (const lang of site.languages) {
       },
     });
 
+    const imgTag = `<img src="${escapeHtml(imgRelSrc)}" alt="${escapeHtml(propCopy.imgAlt)}" width="${prop.imageWidth}" height="${prop.imageHeight}" loading="eager"${fetchPriorityAttr} decoding="async">`;
+    const mediaMarkup = hasAvif
+      ? [
+          `                        <picture>`,
+          `                            <source srcset="${escapeHtml(avifRelSrc)}" type="image/avif">`,
+          `                            ${imgTag}`,
+          `                        </picture>`,
+        ].join('\n')
+      : `                        ${imgTag}`;
+
     cardBlocks.push(
       [
         `                <article class="listing-card">`,
         `                    <div class="listing-media">`,
-        `                        <img src="${escapeHtml(imgRelSrc)}" alt="${escapeHtml(propCopy.imgAlt)}" width="${prop.imageWidth}" height="${prop.imageHeight}" loading="eager" decoding="async">`,
+        mediaMarkup,
         `                    </div>`,
         `                    <div class="listing-body">`,
         `                        <div class="listing-header">`,
@@ -311,7 +333,7 @@ for (const lang of site.languages) {
         `                            ${escapeHtml(propCopy.description)}`,
         `                        </p>`,
         `                        <a class="listing-cta" href="${escapeHtml(airbnbUrl)}" target="_blank" rel="noopener noreferrer">`,
-        `                            ${escapeHtml(loc.stays.ctaLabel)} &#8599;`,
+        `                            ${escapeHtml(loc.stays.ctaLabel)}<span class="sr-only"> ${escapeHtml(loc.common.opensInNewTab)}</span> <span aria-hidden="true">&#8599;</span>`,
         `                        </a>`,
         `                    </div>`,
         `                </article>`,
@@ -386,7 +408,18 @@ for (const lang of site.languages) {
 }
 
 // 4. Generate multilingual sitemap.xml with xhtml:link alternates
-const lastmod = new Date().toISOString().slice(0, 10);
+function computeSourceLastmod() {
+  const sourceFiles = [
+    path.join(ROOT_DIR, 'build.mjs'),
+    path.join(ROOT_DIR, 'styles.css'),
+    ...fs.readdirSync(SRC_DIR).map((f) => path.join(SRC_DIR, f)),
+    ...fs.readdirSync(I18N_DIR).map((f) => path.join(I18N_DIR, f)),
+  ];
+  const latestMs = Math.max(...sourceFiles.map((f) => fs.statSync(f).mtimeMs));
+  return new Date(latestMs).toISOString().slice(0, 10);
+}
+
+const lastmod = computeSourceLastmod();
 
 function buildSitemapAlternates(pageType) {
   const pathKey = pageType === 'splash' ? 'splashPath' : 'staysPath';

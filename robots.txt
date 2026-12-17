@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /src/
-Disallow: /i18n/
 
 Sitemap: https://aguasverdes.es/sitemap.xml

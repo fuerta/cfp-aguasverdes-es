@@ -23,7 +23,8 @@ node build.mjs
 ## Architecture & Asset Constraints
 
 - **Zero dependencies, zero client-side JS frameworks:** Keep `build.mjs` dependency-free (Node.js built-ins only; do not add `package.json` or `node_modules`) and preserve pure HTML/CSS interactivity (e.g., native `<details>`).
-- **Single copy of static assets:** Keep `styles.css`, `hero-bg.jpg`, and `alojamientos/img/*` shared once at their canonical paths; `build.mjs` computes relative paths per route depth automatically.
+- **Single copy of static assets:** Keep `styles.css`, `hero-bg.*`, `apple-touch-icon.png`, and `alojamientos/img/*` shared once at their canonical paths; `build.mjs` computes relative paths per route depth automatically (and wraps property images in `<picture>` automatically when a sibling `.avif` file exists).
+- **Cloudflare Pages edge config:** `.assetsignore` excludes `src/`, `i18n/`, `*.mjs`, and repo docs from public CDN uploads, while `_headers` sets security headers and static asset `Cache-Control` rules.
 
 ## i18n, SEO & Legal Rules
 

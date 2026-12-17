@@ -3,13 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MJJ29KH5"></script>
+    <meta name="theme-color" content="#1b5e7a">
+    <link rel="preconnect" href="https://edge.blyr.net" crossorigin>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <!-- Google tag (gtag.js) with Consent Mode v2 (cookieless) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
       gtag('js', new Date());
+      gtag('config', 'GTM-MJJ29KH5');
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-MJJ29KH5"></script>
     <!-- Baselayer (baselayer.js) -->
     <script type="module">
       import { init } from "https://edge.blyr.net/v1/baselayer.js";
@@ -30,8 +41,8 @@
     <link rel="alternate" hreflang="pl" href="https://aguasverdes.es/pl/noclegi/">
     <link rel="alternate" hreflang="x-default" href="https://aguasverdes.es/en/stays/">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b5e7a'/%3E%3Cpath d='M8 40c8-6 16-6 24 0s16 6 24 0v14H8z' fill='%2374b9ff'/%3E%3Ccircle cx='46' cy='20' r='7' fill='%23ffeaa7'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
 
-    <link rel="preload" as="image" href="../../hero-bg.jpg">
     <link rel="stylesheet" href="../../styles.css">
 
     <meta property="og:type" content="website">
@@ -50,6 +61,10 @@
     <meta property="og:image:alt" content="Zachodnie wybrzeże Fuerteventury w pobliżu Aguas Verdes">
     <meta property="og:url" content="https://aguasverdes.es/pl/noclegi/">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Noclegi i Apartamenty w Aguas Verdes, Fuerteventura">
+    <meta name="twitter:description" content="Apartamenty wakacyjne w Aguas Verdes na Fuerteventurze zarządzane przez My Fuerta Ltd.">
+    <meta name="twitter:image" content="https://aguasverdes.es/hero-bg.jpg">
+    <meta name="twitter:image:alt" content="Zachodnie wybrzeże Fuerteventury w pobliżu Aguas Verdes">
 
     <script type="application/ld+json">
     {
@@ -82,6 +97,7 @@
               "position": 1,
               "item": {
                 "@type": "VacationRental",
+                "identifier": "1555201672360193877",
                 "name": "My Asia",
                 "description": "Jasny, nowoczesny apartament w spokojnym kompleksie Aguas Verdes ze słonecznym balkonem, szybkim Wi-Fi, w pełni wyposażoną kuchnią i dostępem do basenu.",
                 "inLanguage": "pl",
@@ -89,6 +105,12 @@
                 "url": "https://www.airbnb.pl/rooms/1555201672360193877",
                 "containsPlace": {
                   "@type": "Accommodation",
+                  "numberOfBedrooms": 2,
+                  "numberOfBathroomsTotal": 1,
+                  "bed": {
+                    "@type": "BedDetails",
+                    "numberOfBeds": 3
+                  },
                   "occupancy": {
                     "@type": "QuantitativeValue",
                     "value": 3
@@ -114,6 +136,7 @@
               "position": 2,
               "item": {
                 "@type": "VacationRental",
+                "identifier": "1098626254098210162",
                 "name": "My Fuerta",
                 "description": "Spokojna oaza na dziewiczym zachodnim wybrzeżu Fuerteventury, na terenie chronionego parku krajobrazowego, z panoramicznym widokiem na Atlantyk i zachody słońca.",
                 "inLanguage": "pl",
@@ -121,6 +144,12 @@
                 "url": "https://www.airbnb.pl/rooms/1098626254098210162",
                 "containsPlace": {
                   "@type": "Accommodation",
+                  "numberOfBedrooms": 2,
+                  "numberOfBathroomsTotal": 1,
+                  "bed": {
+                    "@type": "BedDetails",
+                    "numberOfBeds": 4
+                  },
                   "occupancy": {
                     "@type": "QuantitativeValue",
                     "value": 4
@@ -168,7 +197,10 @@
             <section class="listings-grid" aria-label="Dostępne apartamenty">
                 <article class="listing-card">
                     <div class="listing-media">
-                        <img src="../../alojamientos/img/my-asia.jpg" alt="Salon z jadalnią w apartamencie My Asia z wyjściem na balkon i widokiem na Ocean Atlantycki" width="1024" height="771" loading="eager" decoding="async">
+                        <picture>
+                            <source srcset="../../alojamientos/img/my-asia.avif" type="image/avif">
+                            <img src="../../alojamientos/img/my-asia.jpg" alt="Salon z jadalnią w apartamencie My Asia z wyjściem na balkon i widokiem na Ocean Atlantycki" width="1024" height="771" loading="eager" fetchpriority="high" decoding="async">
+                        </picture>
                     </div>
                     <div class="listing-body">
                         <div class="listing-header">
@@ -180,14 +212,17 @@
                             Jasny, nowoczesny apartament w spokojnym kompleksie Aguas Verdes ze słonecznym balkonem, szybkim Wi-Fi, w pełni wyposażoną kuchnią i dostępem do basenu.
                         </p>
                         <a class="listing-cta" href="https://www.airbnb.pl/rooms/1555201672360193877" target="_blank" rel="noopener noreferrer">
-                            Sprawdź dostępność na Airbnb &#8599;
+                            Sprawdź dostępność na Airbnb<span class="sr-only"> (otwiera się w nowej karcie)</span> <span aria-hidden="true">&#8599;</span>
                         </a>
                     </div>
                 </article>
 
                 <article class="listing-card">
                     <div class="listing-media">
-                        <img src="../../alojamientos/img/my-fuerta.jpg" alt="Jasny salon z wyjściem na taras w apartamencie My Fuerta w Aguas Verdes" width="1200" height="900" loading="eager" decoding="async">
+                        <picture>
+                            <source srcset="../../alojamientos/img/my-fuerta.avif" type="image/avif">
+                            <img src="../../alojamientos/img/my-fuerta.jpg" alt="Jasny salon z wyjściem na taras w apartamencie My Fuerta w Aguas Verdes" width="1200" height="900" loading="eager" decoding="async">
+                        </picture>
                     </div>
                     <div class="listing-body">
                         <div class="listing-header">
@@ -199,7 +234,7 @@
                             Spokojna oaza na dziewiczym zachodnim wybrzeżu Fuerteventury, na terenie chronionego parku krajobrazowego, z panoramicznym widokiem na Atlantyk i zachody słońca.
                         </p>
                         <a class="listing-cta" href="https://www.airbnb.pl/rooms/1098626254098210162" target="_blank" rel="noopener noreferrer">
-                            Sprawdź dostępność na Airbnb &#8599;
+                            Sprawdź dostępność na Airbnb<span class="sr-only"> (otwiera się w nowej karcie)</span> <span aria-hidden="true">&#8599;</span>
                         </a>
                     </div>
                 </article>

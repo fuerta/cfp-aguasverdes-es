@@ -3,13 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MJJ29KH5"></script>
+    <meta name="theme-color" content="#1b5e7a">
+    <link rel="preconnect" href="https://edge.blyr.net" crossorigin>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <!-- Google tag (gtag.js) with Consent Mode v2 (cookieless) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+      });
+      gtag('set', 'ads_data_redaction', true);
       gtag('js', new Date());
+      gtag('config', 'GTM-MJJ29KH5');
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-MJJ29KH5"></script>
     <!-- Baselayer (baselayer.js) -->
     <script type="module">
       import { init } from "https://edge.blyr.net/v1/baselayer.js";
@@ -30,8 +41,10 @@
     <link rel="alternate" hreflang="pl" href="https://aguasverdes.es/pl/">
     <link rel="alternate" hreflang="x-default" href="https://aguasverdes.es/en/">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b5e7a'/%3E%3Cpath d='M8 40c8-6 16-6 24 0s16 6 24 0v14H8z' fill='%2374b9ff'/%3E%3Ccircle cx='46' cy='20' r='7' fill='%23ffeaa7'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 
-    <link rel="preload" as="image" href="../hero-bg.jpg" fetchpriority="high">
+    <link rel="preload" as="image" type="image/avif" href="../hero-bg-960.avif" media="(max-width: 600px)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/avif" href="../hero-bg.avif" media="(min-width: 601px)" fetchpriority="high">
     <link rel="stylesheet" href="../styles.css">
 
     <meta property="og:type" content="website">
@@ -50,6 +63,10 @@
     <meta property="og:image:alt" content="Zachodnie wybrzeże Fuerteventury w pobliżu Aguas Verdes">
     <meta property="og:url" content="https://aguasverdes.es/pl/">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aguas Verdes, Fuerteventura — Apartamenty Wakacyjne i Noclegi">
+    <meta name="twitter:description" content="Oficjalny portal apartamentów wakacyjnych zarządzanych przez My Fuerta Ltd. w Aguas Verdes na Fuerteventurze.">
+    <meta name="twitter:image" content="https://aguasverdes.es/hero-bg.jpg">
+    <meta name="twitter:image:alt" content="Zachodnie wybrzeże Fuerteventury w pobliżu Aguas Verdes">
 
     <script type="application/ld+json">
     {
@@ -105,7 +122,7 @@
 
                     <a class="explore-link" href="https://elpirataverde.net/" target="_blank" rel="noopener noreferrer">
                         <span>
-                            <span class="explore-link-title">Jedzenie</span>
+                            <span class="explore-link-title">Jedzenie<span class="sr-only"> (otwiera się w nowej karcie)</span></span>
                             <span class="explore-link-desc">Restauracja El Pirata Verde</span>
                         </span>
                         <span class="explore-link-arrow" aria-hidden="true">&#8599;</span>
@@ -113,7 +130,7 @@
 
                     <a class="explore-link" href="https://piscinas.aguasverdes.es/" target="_blank" rel="noopener noreferrer">
                         <span>
-                            <span class="explore-link-title">Naturalne baseny</span>
+                            <span class="explore-link-title">Naturalne baseny<span class="sr-only"> (otwiera się w nowej karcie)</span></span>
                             <span class="explore-link-desc">Naturalne baseny skalne w Aguas Verdes</span>
                         </span>
                         <span class="explore-link-arrow" aria-hidden="true">&#8599;</span>
@@ -121,7 +138,7 @@
 
                     <a class="explore-link" href="https://urbanizacion.aguasverdes.es/" target="_blank" rel="noopener noreferrer">
                         <span>
-                            <span class="explore-link-title">Osiedle</span>
+                            <span class="explore-link-title">Osiedle<span class="sr-only"> (otwiera się w nowej karcie)</span></span>
                             <span class="explore-link-desc">Ogólne informacje o osiedlu</span>
                         </span>
                         <span class="explore-link-arrow" aria-hidden="true">&#8599;</span>

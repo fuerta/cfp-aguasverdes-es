@@ -7,6 +7,7 @@
 
 /* Essential typography and colors */
 :root {
+    color-scheme: light;
     interpolate-size: allow-keywords;
     --primary-bg: #fdfdfd;
     --text-main: #2d3436;
@@ -28,24 +29,47 @@ body {
     flex-direction: column;
 }
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 /* --- 1. Main Content Area --- */
 main {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     flex: 1 0 auto; /* Ensures footer stays at the bottom */
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 1.25rem;
     padding: 1.25rem 1.5rem 2.5rem;
-
-    /* Responsive Background Image */
     background-color: var(--accent);
+}
+
+main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background-image: url('./hero-bg.jpg');
+    background-image: image-set(
+        url('./hero-bg.avif') type('image/avif'),
+        url('./hero-bg.jpg') type('image/jpeg')
+    );
     background-size: cover;
     background-position: center bottom;
     background-repeat: no-repeat;
-
-    /* Add a minimal filter for professionalism */
     filter: saturate(1.1);
+    pointer-events: none;
 }
 
 /* --- Language Switcher --- */
@@ -112,6 +136,7 @@ h1 {
     letter-spacing: -0.5px;
     margin-bottom: 0.5rem;
     color: var(--text-main);
+    text-wrap: balance;
 }
 
 p {
@@ -293,6 +318,12 @@ p {
     background: var(--border-color);
 }
 
+.listing-media picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 .listing-media img {
     width: 100%;
     height: 100%;
@@ -341,6 +372,7 @@ p {
     line-height: 1.5;
     margin-bottom: 1.1rem;
     flex: 1;
+    text-wrap: pretty;
 }
 
 .listing-cta {
@@ -385,6 +417,7 @@ p.disclaimer-text {
     font-size: 0.95rem; /* Large enough to be readable, small enough for respect */
     color: var(--text-secondary);
     margin-bottom: 1rem;
+    text-wrap: pretty;
 }
 
 p.company-text {
@@ -396,6 +429,13 @@ p.company-text {
 /* Responsiveness for mobile */
 @media (max-width: 600px) {
     main { padding: 1rem 1rem 1.75rem; gap: 1rem; }
+    main::before {
+        background-image: url('./hero-bg.jpg');
+        background-image: image-set(
+            url('./hero-bg-960.avif') type('image/avif'),
+            url('./hero-bg.jpg') type('image/jpeg')
+        );
+    }
     .lang-switcher { align-self: center; }
     h1 { font-size: 1.8rem; }
     .content-placeholder { padding: 1.5rem; }

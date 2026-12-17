@@ -1,0 +1,8 @@
+# Exclude internal build scripts, templates, i18n dictionaries, and repo docs from Cloudflare Pages CDN
+src
+i18n
+build.mjs
+setup-baselayer.mjs
+AGENTS.md
+README.md
+LICENSE
